@@ -63,21 +63,41 @@ class RootErrorBoundary extends React.Component<
   }
   componentDidCatch(err: Error) {
     console.error("[WebContainer preview] Root crash:", err);
+    // Self-heal: transient crashes (stale module during a hot reload, a
+    // brief Convex push window, etc.) leave the boundary stuck on the error
+    // screen. Reload once per tab so the preview recovers on its own; if the
+    // error is real, the screen below still offers a manual reload button.
+    try {
+      const key = "preview-error-auto-reloaded";
+      if (!window.sessionStorage.getItem(key)) {
+        window.sessionStorage.setItem(key, "1");
+        window.setTimeout(() => window.location.reload(), 1200);
+      }
+    } catch {
+      // storage may be unavailable in a sandboxed iframe — button still works
+    }
   }
   render() {
     if (this.state.hasError) {
       return (
-        <div className="min-h-screen flex items-center justify-center bg-background text-foreground p-6">
+        <div className="min-h-screen flex items-center justify-center bg-cream text-charcoal p-6">
           <div className="max-w-lg text-center">
-            <p className="text-sm font-semibold">Preview runtime error</p>
-            <p className="mt-2 text-xs text-muted-foreground break-words">
+            <p className="font-serif text-xl font-bold">The preview hit a snag</p>
+            <p className="mt-2 text-sm text-charcoal-soft break-words">
               {this.state.message}
             </p>
             {this.state.stack && (
-              <pre className="mt-3 text-left text-[10px] leading-4 text-muted-foreground/80 max-h-40 overflow-auto rounded border border-border/60 p-2">
+              <pre className="mt-3 text-left text-[10px] leading-4 text-charcoal-soft/80 max-h-40 overflow-auto rounded-2xl border border-charcoal/10 bg-ivory p-2">
                 {this.state.stack}
               </pre>
             )}
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="clay-press mt-6 inline-flex items-center gap-2 rounded-2xl bg-charcoal px-5 py-2.5 text-sm font-semibold text-ivory shadow-clay-btn hover:bg-charcoal/90"
+            >
+              Reload preview
+            </button>
           </div>
         </div>
       );
