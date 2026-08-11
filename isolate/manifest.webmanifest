@@ -1,0 +1,17 @@
+{
+  "name": "Campus AI",
+  "short_name": "Campus AI",
+  "description": "An AI-powered student support platform that turns student problems into clear, actionable solutions.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "icons": [
+    {
+      "src": "/logo.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
