@@ -1,0 +1,201 @@
+/* DO NOT CHANGE */
+@import "tailwindcss";
+@import "tw-animate-css";
+@custom-variant dark (&:is(.dark *));
+
+/* DO NOT CHANGE */
+@theme inline {
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 6px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/* ------------------------------------------------------------------ */
+/* CampusAI editorial clay palette                                     */
+/* ------------------------------------------------------------------ */
+@theme {
+  /* Base surfaces */
+  --color-cream: #f6efe1;
+  --color-cream-deep: #efe4cf;
+  --color-ivory: #fdfaf3;
+  --color-sand: #ece0c9;
+
+  /* Ink */
+  --color-charcoal: #332d26;
+  --color-charcoal-soft: #5c5346;
+  --color-ink-faint: #8a7f6e;
+
+  /* Accent families */
+  --color-terracotta: #c05f3c;
+  --color-terracotta-deep: #a34a2c;
+  --color-terracotta-soft: #eed0bd;
+
+  --color-sage: #8a9b6e;
+  --color-sage-deep: #66774c;
+  --color-sage-soft: #dde4cb;
+
+  --color-olive: #6b7f4e;
+  --color-olive-soft: #d4dcc0;
+
+  --color-amber: #d99a3e;
+  --color-amber-deep: #b5761f;
+  --color-amber-soft: #f4e0b2;
+
+  --color-rose: #c07b7b;
+  --color-rose-deep: #a55a5a;
+  --color-rose-soft: #f0d6d6;
+
+  --color-peach: #e3a577;
+  --color-peach-deep: #c57f4b;
+  --color-peach-soft: #f9e4cf;
+
+  /* Clay shadows — inflated, matte, tactile */
+  --shadow-clay: 0 2px 0 0 rgb(51 45 38 / 0.06), 0 10px 24px -10px rgb(51 45 38 / 0.22);
+  --shadow-clay-sm: 0 1px 0 0 rgb(51 45 38 / 0.05), 0 5px 12px -6px rgb(51 45 38 / 0.18);
+  --shadow-clay-lg: 0 3px 0 0 rgb(51 45 38 / 0.05), 0 22px 46px -18px rgb(51 45 38 / 0.3);
+  --shadow-clay-inner: inset 0 1px 0 0 rgb(255 255 255 / 0.75), inset 0 -1px 0 0 rgb(51 45 38 / 0.05);
+  --shadow-clay-btn: 0 2px 0 0 rgb(51 45 38 / 0.18), 0 8px 16px -8px rgb(51 45 38 / 0.3), inset 0 1px 0 0 rgb(255 255 255 / 0.35);
+  --shadow-clay-btn-pressed: inset 0 2px 6px 0 rgb(51 45 38 / 0.18), 0 1px 0 0 rgb(255 255 255 / 0.35);
+}
+
+/* CHANGE VALUES FOR THEME */
+:root {
+  --radius: 1.125rem;
+  --background: #f6efe1;
+  --foreground: #332d26;
+  --card: #fdfaf3;
+  --card-foreground: #332d26;
+  --popover: #fdfaf3;
+  --popover-foreground: #332d26;
+  --primary: #332d26;
+  --primary-foreground: #fdfaf3;
+  --secondary: #efe4cf;
+  --secondary-foreground: #332d26;
+  --muted: #eee4cf;
+  --muted-foreground: #756a59;
+  --accent: #f4e0b2;
+  --accent-foreground: #332d26;
+  --destructive: #b4503c;
+  --border: rgb(51 45 38 / 0.13);
+  --input: rgb(51 45 38 / 0.18);
+  --ring: #c05f3c;
+  --chart-1: #c05f3c;
+  --chart-2: #8a9b6e;
+  --chart-3: #d99a3e;
+  --chart-4: #c07b7b;
+  --chart-5: #e3a577;
+  --sidebar: #efe4cf;
+  --sidebar-foreground: #332d26;
+  --sidebar-primary: #332d26;
+  --sidebar-primary-foreground: #fdfaf3;
+  --sidebar-accent: #fdfaf3;
+  --sidebar-accent-foreground: #332d26;
+  --sidebar-border: rgb(51 45 38 / 0.12);
+  --sidebar-ring: #c05f3c;
+}
+
+.dark {
+  --background: #2b2620;
+  --foreground: #f2ead9;
+  --card: #37312a;
+  --card-foreground: #f2ead9;
+  --popover: #37312a;
+  --popover-foreground: #f2ead9;
+  --primary: #f2ead9;
+  --primary-foreground: #2b2620;
+  --secondary: #453e34;
+  --secondary-foreground: #f2ead9;
+  --muted: #453e34;
+  --muted-foreground: #c0b4a0;
+  --accent: #574a35;
+  --accent-foreground: #f2ead9;
+  --destructive: #e08a6e;
+  --border: rgb(242 234 217 / 0.12);
+  --input: rgb(242 234 217 / 0.16);
+  --ring: #e3a577;
+  --chart-1: #e08a6e;
+  --chart-2: #a9b98c;
+  --chart-3: #e5b768;
+  --chart-4: #d9a0a0;
+  --chart-5: #eec0a0;
+  --sidebar: #332d26;
+  --sidebar-foreground: #f2ead9;
+  --sidebar-primary: #f2ead9;
+  --sidebar-primary-foreground: #2b2620;
+  --sidebar-accent: #453e34;
+  --sidebar-accent-foreground: #f2ead9;
+  --sidebar-border: rgb(242 234 217 / 0.12);
+  --sidebar-ring: #e3a577;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+  button:not([disabled]),
+  [role="button"]:not([disabled]) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Faint paper speckle for hero surfaces */
+  .paper-dots {
+    background-image: radial-gradient(rgb(51 45 38 / 0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+  .paper-dots-soft {
+    background-image: radial-gradient(rgb(51 45 38 / 0.05) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  /* Clay surface — the core building block */
+  .clay {
+    @apply bg-ivory text-charcoal border border-charcoal/10 shadow-clay rounded-[1.75rem];
+  }
+  .clay-inset {
+    @apply bg-cream-deep/60 border border-charcoal/10 shadow-clay-inner rounded-[1.5rem];
+  }
+  /* Tactile clay button behaviour */
+  .clay-press {
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+  .clay-press:active {
+    transform: translateY(1px);
+    box-shadow: var(--shadow-clay-btn-pressed);
+  }
+}
