@@ -443,9 +443,9 @@ export default function Home() {
           {firstName ? `What's on your mind, ${firstName}?` : "What's on your mind?"}
         </h1>
         <p className="mt-2 max-w-xl text-sm leading-relaxed text-charcoal-soft">
-          Describe any academic or campus problem in your own words. CampusAI
-          turns it into a grounded plan — steps, documents, department,
-          deadlines and sources.
+          Describe any academic or campus problem in your own words. Campus AI
+          turns it into a clear, actionable plan — steps, documents,
+          department, deadlines and sources.
         </p>
       </header>
 

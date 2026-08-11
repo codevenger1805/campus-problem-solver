@@ -103,14 +103,14 @@ function Auth({ redirectAfterAuth }: AuthProps = {}) {
         type="button"
         onClick={() => navigate("/")}
         className="mb-8 flex items-center gap-2.5"
-        aria-label="Back to CampusAI home"
+        aria-label="Back to Campus AI home"
       >
         <span className="flex size-10 items-center justify-center rounded-2xl border border-charcoal/10 bg-terracotta-soft text-terracotta-deep shadow-clay-sm">
           <GraduationCap className="size-5" />
         </span>
         <span className="text-left leading-tight">
           <span className="block font-serif text-lg font-bold tracking-tight">
-            CampusAI
+            Campus AI
           </span>
           <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal-soft/70">
             student support

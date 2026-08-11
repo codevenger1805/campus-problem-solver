@@ -18,6 +18,7 @@ const Home = lazy(() => import("./pages/app/Home"));
 const Actions = lazy(() => import("./pages/app/Actions"));
 const Deadlines = lazy(() => import("./pages/app/Deadlines"));
 const Services = lazy(() => import("./pages/app/Services"));
+const ServiceDetail = lazy(() => import("./pages/app/ServiceDetail"));
 const AiSupport = lazy(() => import("./pages/app/AiSupport"));
 
 // Simple loading fallback for route transitions
@@ -141,6 +142,7 @@ createRoot(document.getElementById("root")!).render(
                 <Route path="actions" element={<Actions />} />
                 <Route path="deadlines" element={<Deadlines />} />
                 <Route path="services" element={<Services />} />
+                <Route path="services/:serviceId" element={<ServiceDetail />} />
                 <Route path="support" element={<AiSupport />} />
               </Route>
               <Route path="*" element={<NotFound />} />

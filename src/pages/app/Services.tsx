@@ -1,8 +1,9 @@
 import { api } from "@/convex/_generated/api";
 import { ClayCard, PageHeader } from "@/components/clay";
 import { useQuery } from "convex/react";
-import { Building2, Clock3, Loader2, MapPin, Phone, Search } from "lucide-react";
+import { ArrowRight, Building2, Clock3, Loader2, MapPin, Phone, Search } from "lucide-react";
 import { useMemo, useState } from "react";
+import { Link } from "react-router";
 import { cn } from "@/lib/utils";
 
 const CATEGORY_FILTERS = [
@@ -54,7 +55,7 @@ export default function Services() {
       <PageHeader
         eyebrow="Student Services"
         title="Find the right office"
-        description="A searchable directory of academic, administrative, campus and career services — where they are, how to reach them and when they're open."
+        description="Browse the campus directory of academic, administrative, campus and career services — where they are, how to reach them and when they're open. Open any office for full details."
       />
 
       {/* Search + filters */}
@@ -98,39 +99,50 @@ export default function Services() {
         <ul className="grid gap-4 sm:grid-cols-2">
           {filtered.map((s) => (
             <li key={s.id}>
-              <ClayCard className="flex h-full flex-col gap-3 p-5">
-                <div className="flex items-start gap-3">
-                  <span
-                    className={cn(
-                      "flex size-10 shrink-0 items-center justify-center rounded-2xl border border-charcoal/10",
-                      CATEGORY_TILE[s.category] ?? "bg-sand text-charcoal-soft",
-                    )}
-                  >
-                    <Building2 className="size-5" />
-                  </span>
-                  <div className="min-w-0">
-                    <h3 className="font-serif text-base font-bold text-charcoal">{s.name}</h3>
-                    <span className="mt-1 inline-flex rounded-full border border-charcoal/15 bg-cream px-2 py-0.5 text-[11px] font-bold text-charcoal-soft">
-                      {s.category}
+              <Link
+                to={`/app/services/${s.id}`}
+                className="group block h-full rounded-[1.75rem] outline-none focus-visible:ring-[3px] focus-visible:ring-terracotta/30"
+              >
+                <ClayCard className="flex h-full flex-col gap-3 p-5 transition-transform duration-150 group-hover:-translate-y-0.5 group-hover:border-charcoal/20 group-focus-visible:border-terracotta/40">
+                  <div className="flex items-start gap-3">
+                    <span
+                      className={cn(
+                        "flex size-10 shrink-0 items-center justify-center rounded-2xl border border-charcoal/10",
+                        CATEGORY_TILE[s.category] ?? "bg-sand text-charcoal-soft",
+                      )}
+                    >
+                      <Building2 className="size-5" />
                     </span>
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-base font-bold text-charcoal">{s.name}</h3>
+                      <span className="mt-1 inline-flex rounded-full border border-charcoal/15 bg-cream px-2 py-0.5 text-[11px] font-bold text-charcoal-soft">
+                        {s.category}
+                      </span>
+                    </div>
                   </div>
-                </div>
-                <p className="text-sm leading-relaxed text-charcoal-soft">{s.description}</p>
-                <ul className="mt-auto space-y-1.5 border-t border-charcoal/10 pt-3 text-xs text-charcoal-soft">
-                  <li className="flex items-center gap-2">
-                    <MapPin className="size-3.5 shrink-0" />
-                    {s.location}
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Phone className="size-3.5 shrink-0" />
-                    {s.contact}
-                  </li>
-                  <li className="flex items-center gap-2">
-                    <Clock3 className="size-3.5 shrink-0" />
-                    {s.hours}
-                  </li>
-                </ul>
-              </ClayCard>
+                  <p className="text-sm leading-relaxed text-charcoal-soft">{s.description}</p>
+                  <ul className="mt-auto space-y-1.5 text-xs text-charcoal-soft">
+                    <li className="flex items-center gap-2">
+                      <MapPin className="size-3.5 shrink-0" />
+                      {s.location}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Phone className="size-3.5 shrink-0" />
+                      {s.contact}
+                    </li>
+                    <li className="flex items-center gap-2">
+                      <Clock3 className="size-3.5 shrink-0" />
+                      {s.hours}
+                    </li>
+                  </ul>
+                  <div className="flex items-center justify-between border-t border-charcoal/10 pt-3">
+                    <span className="text-xs font-bold uppercase tracking-wider text-charcoal-soft">
+                      View details
+                    </span>
+                    <ArrowRight className="size-4 text-charcoal-soft transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-terracotta-deep" />
+                  </div>
+                </ClayCard>
+              </Link>
             </li>
           ))}
         </ul>

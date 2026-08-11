@@ -20,14 +20,14 @@ function BrandMark({ onClick }: { onClick?: () => void }) {
       type="button"
       onClick={onClick}
       className="flex items-center gap-2.5 text-left"
-      aria-label="CampusAI home"
+      aria-label="Campus AI home"
     >
       <span className="flex size-9 items-center justify-center rounded-2xl border border-charcoal/10 bg-terracotta-soft text-terracotta-deep shadow-clay-sm">
         <GraduationCap className="size-5" />
       </span>
       <span className="leading-tight">
         <span className="block font-serif text-lg font-bold tracking-tight text-charcoal">
-          CampusAI
+          Campus AI
         </span>
         <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-charcoal-soft/70">
           student support

@@ -119,18 +119,18 @@ export default function Landing() {
   return (
     <div className="min-h-screen bg-cream text-charcoal">
       {/* Header */}
-      <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-cream/90 backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-charcoal/10 bg-cream">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <button
             type="button"
             onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
             className="flex items-center gap-2.5"
-            aria-label="CampusAI"
+            aria-label="Campus AI"
           >
             <span className="flex size-9 items-center justify-center rounded-2xl border border-charcoal/10 bg-terracotta-soft text-terracotta-deep shadow-clay-sm">
               <GraduationCap className="size-5" />
             </span>
-            <span className="font-serif text-lg font-bold tracking-tight">CampusAI</span>
+            <span className="font-serif text-lg font-bold tracking-tight">Campus AI</span>
           </button>
           <nav className="hidden items-center gap-6 text-sm font-semibold text-charcoal-soft md:flex">
             <a href="#how" className="hover:text-charcoal">How it works</a>
@@ -165,9 +165,9 @@ export default function Landing() {
               </span>
             </h1>
             <p className="mt-6 max-w-lg text-base leading-relaxed text-charcoal-soft sm:text-lg">
-              Describe a problem in your own words. CampusAI looks up the actual
-              rules, then hands you a clear plan — what to do, what to carry,
-              who to see and by when.
+              An AI-powered student support platform that turns campus problems
+              into clear, actionable plans — what to do, what to carry, who to
+              see and by when.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Button
@@ -204,7 +204,6 @@ export default function Landing() {
 
           {/* Mock plan card */}
           <motion.div {...fadeUp(0.15)} className="relative">
-            <div className="absolute -inset-6 -z-10 rounded-[3rem] bg-terracotta-soft/30" />
             <div className="clay p-6 shadow-clay-lg">
               <div className="flex items-center justify-between">
                 <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-deep/25 bg-amber-soft px-2.5 py-1 text-xs font-bold text-amber-deep">
@@ -261,13 +260,6 @@ export default function Landing() {
                 <FileText className="size-3.5 shrink-0 text-charcoal-soft" />
                 Source: Examinations Handbook 2026
               </div>
-            </div>
-            {/* Floating chips */}
-            <div className="absolute -left-5 top-8 hidden rotate-[-4deg] rounded-2xl border border-charcoal/10 bg-ivory px-3.5 py-2 text-xs font-bold text-charcoal shadow-clay-lg sm:block">
-              🎓 Attendance <span className="text-sage-deep">75%</span>
-            </div>
-            <div className="absolute -right-4 bottom-16 hidden rotate-[3deg] rounded-2xl border border-charcoal/10 bg-ivory px-3.5 py-2 text-xs font-bold text-charcoal shadow-clay-lg sm:block">
-              📅 Scholarship <span className="text-rose-deep">Oct 15</span>
             </div>
           </motion.div>
         </div>
@@ -373,8 +365,8 @@ export default function Landing() {
       {/* CTA */}
       <section className="mx-auto max-w-6xl px-4 pb-24 sm:px-6">
         <div className="paper-dots relative overflow-hidden rounded-[2.5rem] border border-charcoal/10 bg-charcoal px-6 py-16 text-center text-ivory shadow-clay-lg sm:px-12">
-          <div className="absolute -left-10 -top-10 size-40 rounded-full bg-terracotta/30 blur-2xl" />
-          <div className="absolute -bottom-12 -right-8 size-48 rounded-full bg-amber/25 blur-2xl" />
+          <div className="absolute -left-10 -top-10 size-40 rounded-full bg-terracotta/20" aria-hidden />
+          <div className="absolute -bottom-12 -right-8 size-48 rounded-full bg-amber/15" aria-hidden />
           <div className="relative">
             <span className="inline-flex items-center gap-2 rounded-full border border-ivory/20 bg-ivory/10 px-3.5 py-1.5 text-xs font-bold">
               <GraduationCap className="size-3.5 text-amber-soft" />
@@ -406,12 +398,12 @@ export default function Landing() {
             <span className="flex size-7 items-center justify-center rounded-xl border border-charcoal/10 bg-terracotta-soft text-terracotta-deep">
               <GraduationCap className="size-4" />
             </span>
-            <span className="font-serif font-bold text-charcoal">CampusAI</span>
+            <span className="font-serif font-bold text-charcoal">Campus AI</span>
             <span className="text-xs">— Student Problem-Solving Assistant</span>
           </div>
           <p className="text-xs">
-            Demo knowledge base. CampusAI never invents policies, dates or fees —
-            if it doesn't know, it says so.
+            An AI-powered student support platform. Campus AI never invents
+            policies, dates or fees — if it doesn't know, it says so.
           </p>
         </div>
       </footer>

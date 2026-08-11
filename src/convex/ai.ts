@@ -213,7 +213,7 @@ async function callNim(
   }
 }
 
-const GROUNDING_RULES = `You are CampusAI, a friendly student problem-solving assistant at ${INSTITUTION}.
+const GROUNDING_RULES = `You are Campus AI, a friendly student problem-solving assistant at ${INSTITUTION}.
 
 GROUNDING RULES (non-negotiable):
 1. Answer ONLY from the knowledge base provided in the context. Never invent policies, dates, fees, procedures, departments, contact details or deadlines.
@@ -397,7 +397,7 @@ ${context}
 Answer the student's question conversationally and concisely (150 words max). State what the handbook says, name the responsible department, and flag anything you cannot confirm as “not available in the knowledge base”. If the student needs to take action with a deadline, mention the deadline.`;
       const history = args.messages
         .slice(-6)
-        .map((m) => `${m.role === "user" ? "Student" : "CampusAI"}: ${m.content}`)
+        .map((m) => `${m.role === "user" ? "Student" : "Campus AI"}: ${m.content}`)
         .join("\n");
       const llmReply = NIM_API_KEY
         ? await callNim(systemPrompt, history, 500)

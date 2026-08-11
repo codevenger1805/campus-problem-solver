@@ -185,8 +185,8 @@ export default function AiSupport() {
             </Button>
           </form>
           <p className="mt-2 text-center text-[11px] text-charcoal-soft/70">
-            CampusAI only answers from the student-support handbook and will say
-            so when it can't. For urgent matters, talk to a human.
+            Campus AI only answers from the student-support handbook and will
+            say so when it can't. For urgent matters, talk to a human.
           </p>
         </div>
       </div>

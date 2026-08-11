@@ -1,5 +1,5 @@
 /**
- * CampusAI demo knowledge base.
+ * Campus AI demo knowledge base.
  *
  * Static, curated, human-reviewed information about student support topics at
  * the demo institution ("Northfield University"). The AI never answers from
