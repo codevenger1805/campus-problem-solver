@@ -11,7 +11,6 @@ export default function Deadlines() {
   const groups = useMemo(() => {
     if (!deadlines) return [];
     const sorted = [...deadlines].sort((a, b) => a.date.localeCompare(b.date));
-    const now = new Date();
     const past = sorted.filter((d) => daysUntil(d.date) < 0);
     const thisWeek = sorted.filter((d) => {
       const du = daysUntil(d.date);

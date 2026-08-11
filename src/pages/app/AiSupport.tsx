@@ -191,7 +191,7 @@ export default function AiSupport() {
         </div>
       </div>
 
-      <EscalateDialog open={escOpen} onOpenChange={setEscOpen} />
+      <EscalateDialog key={escOpen ? "open" : "closed"} open={escOpen} onOpenChange={setEscOpen} />
     </div>
   );
 }

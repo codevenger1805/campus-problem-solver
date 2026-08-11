@@ -1,7 +1,7 @@
 import { api } from "@/convex/_generated/api";
 import type { Id } from "@/convex/_generated/dataModel";
 import { CategoryChip, ClayCard, PageHeader, formatDate, daysUntil } from "@/components/clay";
-import { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
+import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty";
 import { Button } from "@/components/ui/button";
 import { useMutation, useQuery } from "convex/react";
 import { Check, CheckCircle2, Loader2, Trash2 } from "lucide-react";

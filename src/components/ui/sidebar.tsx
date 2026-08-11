@@ -599,6 +599,10 @@ function SidebarMenuBadge({
   )
 }
 
+// Deterministic skeleton widths (avoids Math.random() during render).
+const SKELETON_WIDTHS = ["55%", "70%", "62%", "80%"] as const
+let skeletonWidthCursor = 0
+
 function SidebarMenuSkeleton({
   className,
   showIcon = false,
@@ -606,10 +610,8 @@ function SidebarMenuSkeleton({
 }: React.ComponentProps<"div"> & {
   showIcon?: boolean
 }) {
-  // Random width between 50 to 90%.
-  const width = React.useMemo(() => {
-    return `${Math.floor(Math.random() * 40) + 50}%`
-  }, [])
+  const width =
+    SKELETON_WIDTHS[skeletonWidthCursor++ % SKELETON_WIDTHS.length]
 
   return (
     <div

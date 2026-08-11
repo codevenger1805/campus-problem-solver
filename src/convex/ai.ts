@@ -131,7 +131,7 @@ function fallbackPlan(
   };
 }
 
-function unavailablePlan(problem: string): ActionPlan {
+function unavailablePlan(): ActionPlan {
   return {
     summary:
       "I could not find reliable information about this in the knowledge base yet. I won't guess at policies, dates or procedures.",
@@ -331,7 +331,7 @@ export const solveProblem = action({
 
     let plan: ActionPlan;
     if (results.length === 0) {
-      plan = unavailablePlan(problem);
+      plan = unavailablePlan();
     } else {
       const llmPlan = NIM_API_KEY ? await solveWithLlm(problem, results) : null;
       plan = llmPlan ?? fallbackPlan(results, problem);

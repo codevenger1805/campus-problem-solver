@@ -406,7 +406,6 @@ export default function Home() {
 
   useEffect(() => {
     if (!solving) return;
-    setPhase(0);
     const interval = setInterval(() => {
       setPhase((p) => Math.min(p + 1, SOLVING_PHASES.length - 1));
     }, 1100);
@@ -416,6 +415,7 @@ export default function Home() {
   const handleSolve = async () => {
     if (problem.trim().length < 4 || solving) return;
     setSolving(true);
+    setPhase(0);
     setError(null);
     setView(null);
     try {
@@ -527,6 +527,7 @@ export default function Home() {
       )}
 
       <EscalateDialog
+        key={escalateOpen ? "open" : "closed"}
         open={escalateOpen}
         onOpenChange={setEscalateOpen}
         defaultTopic={problem.trim() ? problem.trim().slice(0, 80) : undefined}

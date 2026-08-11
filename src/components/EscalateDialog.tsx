@@ -13,7 +13,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/convex/_generated/api";
 import { useMutation } from "convex/react";
 import { CheckCircle2, Loader2, UserRound } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
 export function EscalateDialog({
   open,
@@ -33,17 +33,8 @@ export function EscalateDialog({
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  // Re-seed from the latest defaults each time the dialog opens
-  useEffect(() => {
-    if (open) {
-      setTopic(defaultTopic ?? "");
-      setMessage(defaultMessage ?? "");
-      setSubmitting(false);
-      setSubmitted(false);
-      setError(null);
-    }
-  }, [open, defaultTopic, defaultMessage]);
-
+  // State is seeded from the latest defaults on mount. Parents remount this
+  // dialog (via `key`) each time it opens so the form starts fresh.
   const reset = () => {
     setSubmitting(false);
     setSubmitted(false);
